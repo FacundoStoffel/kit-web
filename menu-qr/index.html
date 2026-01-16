@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menú QR | Demo</title>
+  <meta name="description" content="Menú digital tipo carta. Escaneá y mirá todo el menú." />
+
+  <link rel="stylesheet" href="../shared/css/base.css" />
+  <link rel="stylesheet" href="../shared/css/components.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a class="brand" href="#">
+      <!-- Si no tenés logo.svg, podés borrar la img -->
+      <img src="../shared/assets/logo.svg" alt="Logo" onerror="this.style.display='none'"/>
+      <span data-brand>Marca</span>
+    </a>
+
+    <nav class="nav">
+      <a href="#menu">Menú</a>
+      <a href="#info">Info</a>
+    </nav>
+
+    <a class="btn btn-primary" data-wa href="#">WhatsApp</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="section" style="padding-top:34px;">
+    <div class="card topbar">
+      <div class="topbar-left">
+        <span class="pill">Menú QR • Tipo carta</span>
+        <h1 class="h1" style="margin-top:10px;">Menú digital</h1>
+        <p class="muted" style="margin:0;">Escaneá el QR y mirá todo el menú al instante.</p>
+      </div>
+
+      <div class="topbar-right">
+        <div class="searchbox">
+          <input id="search" class="input" placeholder="Buscar en el menú..." />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section" style="padding-top:10px;">
+    <div class="card menuwrap">
+      <div class="menucontent">
+        <div id="menuAll" class="menuall"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="info" class="section">
+    <div class="card info">
+      <h2 class="h2">Info del local</h2>
+      <div class="grid grid-3" style="margin-top:12px;">
+        <div class="infocard">
+          <div class="pill">Horario</div>
+          <p class="muted">Lun a Dom 19:00 a 00:30</p>
+        </div>
+        <div class="infocard">
+          <div class="pill">Dirección</div>
+          <p class="muted">Av. Ejemplo 123, Tu ciudad</p>
+        </div>
+        <div class="infocard">
+          <div class="pill">Pedidos</div>
+          <p class="muted">Por WhatsApp. Retiro o delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="wa-float" data-wa href="#" aria-label="WhatsApp">WA</a>
+
+<footer class="footer">
+  <div class="container">
+    <div class="muted">© <span data-year></span> <span data-brand>Marca</span>. Menú QR.</div>
+  </div>
+</footer>
+
+<script src="../shared/js/config.js"></script>
+<script src="../shared/js/main.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

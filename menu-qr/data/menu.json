@@ -1,0 +1,29 @@
+{
+  "currency": "ARS",
+  "categories": [
+    {
+      "id": "burgers",
+      "name": "Hamburguesas",
+      "items": [
+        { "id": "b1", "name": "Clásica", "price": 6500, "desc": "Carne, queso, lechuga, tomate." },
+        { "id": "b2", "name": "Doble", "price": 8200, "desc": "Doble carne, doble queso." }
+      ]
+    },
+    {
+      "id": "pizzas",
+      "name": "Pizzas",
+      "items": [
+        { "id": "p1", "name": "Muzzarella", "price": 8900, "desc": "Clásica, abundante." },
+        { "id": "p2", "name": "Napolitana", "price": 9800, "desc": "Tomate y ajo." }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Bebidas",
+      "items": [
+        { "id": "d1", "name": "Gaseosa 500ml", "price": 2200, "desc": "Coca/Pepsi/Sprite según stock." },
+        { "id": "d2", "name": "Agua", "price": 1600, "desc": "Con o sin gas." }
+      ]
+    }
+  ]
+}

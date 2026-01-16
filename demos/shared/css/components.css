@@ -1,0 +1,96 @@
+/* shared/css/components.css */
+.header{
+  position: sticky; top:0; z-index: 40;
+  backdrop-filter: blur(14px);
+  background: rgba(11,15,23,.55);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 14px 0;
+}
+.brand{ display:flex; align-items:center; gap:12px; font-weight:800; }
+.brand img{ width: 28px; height: 28px; }
+
+.nav{ display:none; gap: 18px; color: var(--muted); }
+.nav a:hover{ color: var(--text); }
+@media (min-width: 900px){ .nav{ display:flex; } }
+
+.hero{
+  padding: 46px 0 18px;
+}
+.hero-card{
+  padding: 22px;
+  overflow:hidden;
+}
+.hero-actions{ display:flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.hero-visual{
+  border-radius: calc(var(--radius) + 6px);
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  min-height: 280px;
+  overflow:hidden;
+}
+.hero-visual img{ width:100%; height:100%; object-fit: cover; opacity: .92; }
+
+.feature{
+  padding: 18px;
+}
+.feature h3{ margin: 10px 0 6px; font-size: 18px; }
+.feature p{ margin: 0; color: var(--muted); }
+
+.kpis{
+  display:grid; gap: 14px;
+  grid-template-columns: repeat(2, 1fr);
+}
+.kpi{
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.03);
+}
+.kpi strong{ font-size: 22px; display:block; }
+@media (min-width: 900px){ .kpis{ grid-template-columns: repeat(4, 1fr); } }
+
+.faq{ padding: 18px; }
+.faq details{
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.faq details:last-child{ border-bottom: 0; }
+.faq summary{ cursor:pointer; font-weight: 650; }
+.faq p{ margin: 10px 0 0; color: var(--muted); }
+
+.contact{
+  padding: 18px;
+}
+.form{
+  display:grid; gap: 12px;
+}
+.input{
+  width:100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.03);
+  color: var(--text);
+}
+textarea.input{ min-height: 120px; resize: vertical; }
+
+.footer{
+  padding: 30px 0 60px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/* Floating WhatsApp */
+.wa-float{
+  position: fixed; right: 18px; bottom: 18px; z-index: 60;
+  display:inline-flex; align-items:center; justify-content:center;
+  width: 54px; height: 54px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #35d07f, #1fd1a5);
+  color:#07110a;
+  box-shadow: 0 14px 40px rgba(0,0,0,.35);
+  border: 0;
+}
