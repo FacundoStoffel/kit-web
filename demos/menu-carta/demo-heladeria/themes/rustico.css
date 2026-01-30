@@ -1,0 +1,15 @@
+:root{
+  --bg:#14110e;
+  --paper:#f4ecd8;
+  --ink:#2a1d12;
+  --muted:#5b4a3d;
+  --line:rgba(42,29,18,.25);
+  --accent:#8b5a2b;
+}
+body{
+  background: radial-gradient(900px 600px at 20% 0%, rgba(139,90,43,.22), transparent 60%),
+              radial-gradient(900px 600px at 90% 10%, rgba(255,255,255,.05), transparent 60%),
+              #14110e;
+}
+.section{ background: rgba(255,255,255,.52); }
+.pill{ background: rgba(255,255,255,.55); }

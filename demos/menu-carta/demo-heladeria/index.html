@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carta</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css" />
+  <link id="themeLink" rel="stylesheet" href="./themes/minimal.css" />
+</head>
+
+<body>
+  <header>
+    <div class="topbar">
+      <div class="search" title="Buscar en la carta">
+        <input id="q" type="search" placeholder="Buscar (ej: mila, cheddar, coca...)" autocomplete="off">
+      </div>
+
+      <select id="themeSelect" class="select" aria-label="Estilo de carta">
+        <option value="minimal">Minimal / Cafetería</option>
+        <option value="rustico">Rústico / Pizzería</option>
+        <option value="nocturno">Nocturno / Bar</option>
+        <option value="heladeria">Heladería / Familiar</option>
+      </select>
+
+      <button class="btn" id="reset" type="button">Limpiar</button>
+    </div>
+    <div class="topbar">
+      <div class="status" id="status"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="paper">
+      <div class="paperHeader">
+        <div class="brandLine">
+          <div>
+            <h1 id="title">Carta</h1>
+            <div class="meta">
+              <span class="pill" id="hours"></span>
+              <span class="pill" id="addr"></span>
+            </div>
+            <div class="note" id="note"></div>
+          </div>
+          <div class="sectionSub" id="currency"></div>
+        </div>
+      </div>
+
+      <div class="paperBody">
+        <div class="columns" id="cols"></div>
+      </div>
+    </div>
+  </main>
+
+  <button class="wa" id="waBtn" type="button">Pedir por WhatsApp</button>
+
+  <script src="./menu.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

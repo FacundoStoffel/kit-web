@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carta</title>
+
+  <!-- Tipografías tipo carta (opcional, pero suma mucho) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --paper:#f7f2e8;
+      --ink:#191919;
+      --muted:#5c5c5c;
+      --line:rgba(25,25,25,.18);
+      --accent:#8a5a2b; /* tono “carta” */
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 20% 0%, rgba(138,90,43,.14), transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, rgba(255,255,255,.06), transparent 60%),
+        var(--bg);
+      color:#fff;
+    }
+
+    /* Barra superior */
+    header{
+      position: sticky; top: 0; z-index: 50;
+      padding: 14px 16px;
+      background: rgba(11,12,16,.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .topbar{
+      max-width: 1020px; margin: 0 auto;
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+    }
+    .search{
+      flex:1;
+      display:flex; gap:10px; align-items:center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .search input{
+      width:100%;
+      background: transparent; border:0; outline:none;
+      color:#fff; font-size:14px;
+    }
+    .search input::placeholder{color: rgba(255,255,255,.55)}
+    .btn{
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color:#fff;
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn:active{transform: scale(.99)}
+
+    /* Página tipo “papel” */
+    .wrap{max-width: 1020px; margin: 18px auto 96px; padding: 0 16px;}
+    .paper{
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .paperHeader{
+      padding: 22px 22px 14px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(900px 400px at 20% 0%, rgba(138,90,43,.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0));
+    }
+    .brandLine{
+      display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
+    }
+    h1{
+      font-family: "Playfair Display", serif;
+      margin:0;
+      font-size: 30px;
+      letter-spacing: .3px;
+      line-height:1.05;
+    }
+    .meta{
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgba(255,255,255,.35);
+    }
+    .note{
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Contenido en columnas estilo carta */
+    .paperBody{padding: 18px 22px 22px;}
+    .columns{
+      display:grid;
+      gap: 16px;
+    }
+    @media (min-width: 920px){
+      .columns{grid-template-columns: 1fr 1fr;}
+    }
+
+    /* Secciones */
+    .section{
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+      background: rgba(255,255,255,.30);
+    }
+    .sectionTitle{
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      margin: 0 0 10px;
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .sectionSub{
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing:.2px;
+    }
+
+    /* Ítems tipo carta: nombre — puntos — precio */
+    .item{
+      padding: 10px 0;
+      border-top: 1px dashed rgba(25,25,25,.18);
+    }
+    .item:first-of-type{border-top:0; padding-top: 4px;}
+    .row{
+      display:grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .name{
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .dots{
+      border-bottom: 1px dotted rgba(25,25,25,.35);
+      transform: translateY(-3px);
+    }
+    .price{
+      font-weight: 800;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .desc{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .tags{
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin-top: 8px;
+    }
+    .tag{
+      font-size: 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: rgba(255,255,255,.40);
+      color: rgba(25,25,25,.85);
+      font-weight: 600;
+    }
+    .tag.out{
+      border-color: rgba(185,28,28,.35);
+      background: rgba(185,28,28,.10);
+      color: #7f1d1d;
+    }
+
+    /* Botón WhatsApp fijo */
+    .wa{
+      position: fixed;
+      left: 16px; right: 16px; bottom: 16px;
+      height: 52px;
+      border-radius: 16px;
+      border: 1px solid rgba(34,197,94,.35);
+      background: linear-gradient(180deg, rgba(34,197,94,.95), rgba(34,197,94,.80));
+      color: #0b0c10;
+      font-weight: 900;
+      letter-spacing: .2px;
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(34,197,94,.18);
+    }
+    @media (min-width: 920px){
+      .wa{left:auto; right: 22px; width: 320px;}
+    }
+
+    /* Estado */
+    .status{
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: rgba(255,255,255,.75);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="topbar">
+      <div class="search" title="Buscar en la carta">
+        <input id="q" type="search" placeholder="Buscar (ej: mila, cheddar, coca...)" autocomplete="off">
+      </div>
+      <button class="btn" id="reset">Limpiar</button>
+    </div>
+    <div class="topbar">
+      <div class="status" id="status"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="paper">
+      <div class="paperHeader">
+        <div class="brandLine">
+          <div>
+            <h1 id="title">Carta</h1>
+            <div class="meta">
+              <span class="pill" id="hours"></span>
+              <span class="pill" id="addr"></span>
+            </div>
+            <div class="note" id="note"></div>
+          </div>
+          <div class="sectionSub" id="currency"></div>
+        </div>
+      </div>
+
+      <div class="paperBody">
+        <div class="columns" id="cols"></div>
+      </div>
+    </div>
+  </main>
+
+  <button class="wa" id="waBtn" type="button">Pedir por WhatsApp</button>
+
+  <script>
+    // Editás esto y ya tenés la carta lista
+    const MENU = {
+      local: {
+        nombre: "Hamburguesería El Buen Sabor",
+        horario: "Lunes a Domingo 19:00 – 01:00",
+        direccion: "Av. San Martín 123",
+        moneda: "ARS",
+        whatsapp: "5493757123456",
+        mensajeWhatsApp: "Hola, quiero hacer un pedido. Te consulto por:"
+      },
+      nota: "Precios sujetos a cambios. Consultar por opciones sin TACC.",
+      secciones: [
+        {
+          nombre: "Hamburguesas",
+          sub: "Con papas / opcional doble",
+          items: [
+            { nombre: "Clásica", precio: 4500, descripcion: "Carne, lechuga, tomate y queso." },
+            { nombre: "Completa", precio: 6200, descripcion: "Doble carne, cheddar, bacon y huevo.", tags:["Recomendada"] }
+          ]
+        },
+        {
+          nombre: "Milanesas",
+          sub: "Al plato o en sándwich",
+          items: [
+            { nombre: "Mila napolitana", precio: 7300, descripcion: "Jamón, queso y tomate." },
+            { nombre: "Mila a caballo", precio: 7600, descripcion: "Dos huevos arriba." }
+          ]
+        },
+        {
+          nombre: "Bebidas",
+          sub: "Frías",
+          items: [
+            { nombre: "Gaseosa 500ml", precio: 1800 },
+            { nombre: "Agua 500ml", precio: 1200, stock:"out" }
+          ]
+        },
+        {
+          nombre: "Postres",
+          sub: "Caseros",
+          items: [
+            { nombre: "Flan mixto", precio: 2800, descripcion: "Dulce de leche y crema." },
+            { nombre: "Helado 2 bochas", precio: 2600 }
+          ]
+        }
+      ]
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const cols = $("#cols");
+
+    const norm = (s) => (s||"")
+      .toString().toLowerCase()
+      .normalize("NFD").replace(/\p{Diacritic}/gu,"");
+
+    function money(n){
+      const cur = MENU?.local?.moneda || "ARS";
+      try{
+        return new Intl.NumberFormat("es-AR", { style:"currency", currency:cur, maximumFractionDigits:0 }).format(n||0);
+      }catch{
+        return `$ ${n||0}`;
+      }
+    }
+
+    function buildWA(msg){
+      const phone = (MENU?.local?.whatsapp || "").replace(/[^\d]/g,"");
+      if(!phone) return null;
+      const text = encodeURIComponent(msg || "");
+      return text ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/${phone}`;
+    }
+
+    function render(query=""){
+      cols.innerHTML = "";
+      const q = norm(query);
+
+      let shown = 0;
+
+      // Partimos las secciones en 2 columnas visuales (en desktop)
+      // Estrategia: render lineal; CSS arma columnas al pasar 920px
+      for(const sec of MENU.secciones){
+        // Filtrado: si hay búsqueda, mostramos sección si alguno matchea
+        const items = (sec.items||[]).filter(it=>{
+          if(!q) return true;
+          const hay = norm(`${it.nombre||""} ${it.descripcion||""} ${(it.tags||[]).join(" ")}`);
+          return hay.includes(q);
+        });
+
+        if(items.length === 0) continue;
+
+        const box = document.createElement("section");
+        box.className = "section";
+
+        const h = document.createElement("div");
+        h.className = "sectionTitle";
+        h.innerHTML = `<span>${sec.nombre}</span><span class="sectionSub">${sec.sub || ""}</span>`;
+        box.appendChild(h);
+
+        for(const it of items){
+          shown++;
+          const item = document.createElement("div");
+          item.className = "item";
+
+          const row = document.createElement("div");
+          row.className = "row";
+
+          const name = document.createElement("div");
+          name.className = "name";
+          name.textContent = it.nombre || "Producto";
+
+          const dots = document.createElement("div");
+          dots.className = "dots";
+
+          const price = document.createElement("div");
+          price.className = "price";
+          price.textContent = money(it.precio);
+
+          row.appendChild(name);
+          row.appendChild(dots);
+          row.appendChild(price);
+          item.appendChild(row);
+
+          if(it.descripcion){
+            const d = document.createElement("div");
+            d.className = "desc";
+            d.textContent = it.descripcion;
+            item.appendChild(d);
+          }
+
+          const tags = document.createElement("div");
+          tags.className = "tags";
+
+          if(Array.isArray(it.tags)){
+            for(const t of it.tags){
+              const tag = document.createElement("span");
+              tag.className = "tag";
+              tag.textContent = t;
+              tags.appendChild(tag);
+            }
+          }
+
+          if(it.stock === "out"){
+            const tag = document.createElement("span");
+            tag.className = "tag out";
+            tag.textContent = "Sin stock";
+            tags.appendChild(tag);
+          }
+
+          if(tags.childElementCount > 0) item.appendChild(tags);
+
+          // Click en ítem -> consulta por WhatsApp
+          item.style.cursor = MENU.local.whatsapp ? "pointer" : "default";
+          item.addEventListener("click", ()=>{
+            if(!MENU.local.whatsapp) return;
+            const base = MENU.local.mensajeWhatsApp || "Hola, quiero pedir:";
+            const msg = `${base}\n- ${it.nombre} (${money(it.precio)})`;
+            const link = buildWA(msg);
+            if(link) window.open(link, "_blank", "noopener,noreferrer");
+          });
+
+          box.appendChild(item);
+        }
+
+        cols.appendChild(box);
+      }
+
+      $("#status").textContent = shown
+        ? (shown === 1 ? "Mostrando 1 resultado." : `Mostrando ${shown} resultados.`)
+        : "Sin resultados con esa búsqueda.";
+    }
+
+    // Inicialización
+    document.title = `Carta - ${MENU.local.nombre}`;
+    $("#title").textContent = MENU.local.nombre || "Carta";
+    $("#hours").textContent = MENU.local.horario ? `Horario: ${MENU.local.horario}` : "";
+    $("#addr").textContent = MENU.local.direccion ? `Dirección: ${MENU.local.direccion}` : "";
+    $("#note").textContent = MENU.nota || "";
+    $("#currency").textContent = MENU.local.moneda ? `Moneda: ${MENU.local.moneda}` : "";
+
+    const waBtn = $("#waBtn");
+    if(!MENU.local.whatsapp){
+      waBtn.style.display = "none";
+    } else {
+      waBtn.addEventListener("click", ()=>{
+        const base = MENU.local.mensajeWhatsApp || "Hola, quiero hacer un pedido.";
+        const link = buildWA(base);
+        if(link) window.open(link, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    $("#q").addEventListener("input", (e)=> render(e.target.value || ""));
+    $("#reset").addEventListener("click", ()=>{
+      $("#q").value = "";
+      render("");
+    });
+
+    render("");
+  </script>
+</body>
+</html>

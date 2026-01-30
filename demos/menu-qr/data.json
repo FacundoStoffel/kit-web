@@ -1,0 +1,42 @@
+{
+  "local": {
+    "nombre": "Hamburguesería El Buen Sabor",
+    "horario": "Lunes a Domingo 19:00 – 01:00",
+    "direccion": "Av. San Martín 123",
+    "whatsapp": "5493757123456",
+    "moneda": "ARS",
+    "mensajeWhatsApp": "Hola, quiero hacer un pedido. Te consulto por:"
+  },
+  "categorias": [
+    {
+      "nombre": "Hamburguesas",
+      "items": [
+        {
+          "nombre": "Clásica",
+          "descripcion": "Carne, lechuga, tomate y queso.",
+          "precio": 4500
+        },
+        {
+          "nombre": "Completa",
+          "descripcion": "Doble carne, cheddar, bacon y huevo.",
+          "precio": 6200,
+          "tags": ["Recomendada"]
+        }
+      ]
+    },
+    {
+      "nombre": "Bebidas",
+      "items": [
+        {
+          "nombre": "Gaseosa 500ml",
+          "precio": 1800
+        },
+        {
+          "nombre": "Agua 500ml",
+          "precio": 1200,
+          "stock": "out"
+        }
+      ]
+    }
+  ]
+}
